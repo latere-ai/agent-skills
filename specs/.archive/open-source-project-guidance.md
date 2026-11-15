@@ -2,7 +2,7 @@
 title: Open-source project guidance
 status: complete
 depends_on:
-  - specs/harness-neutral-distribution.md
+  - specs/.archive/harness-neutral-distribution.md
 affects:
   - README.md
   - plugins/spec/README.md
