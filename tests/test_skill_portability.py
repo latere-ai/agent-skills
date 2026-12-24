@@ -37,6 +37,23 @@ class SkillPortabilityTest(unittest.TestCase):
                 with self.subTest(skill=path.parent.name, phrase=phrase):
                     self.assertNotIn(phrase, text)
 
+    def test_skills_do_not_make_existing_code_the_standard(self) -> None:
+        """An agent told to preserve patterns copies the weak ones too.
+
+        Existing code shows what is there. How new code should look comes from
+        the repository's written rules, so no skill may order a copy of the
+        surrounding code as it is.
+        """
+        copy_order = re.compile(
+            r"(follow|preserve|match|mirror)\s+(the\s+)?(existing|surrounding)"
+            r"\s+(code\s+)?(patterns?|code|style)",
+            re.IGNORECASE,
+        )
+
+        for path in (ROOT / "plugins").glob("*/skills/*/SKILL.md"):
+            with self.subTest(skill=path.parent.name):
+                self.assertIsNone(copy_order.search(path.read_text()))
+
     def test_skills_name_no_sibling_checkout(self) -> None:
         """Skill bodies ship to every user, so an example path must be generic.
 

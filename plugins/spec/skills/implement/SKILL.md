@@ -85,10 +85,14 @@ For each task in the approved plan:
 - Read all files you plan to modify before changing them.
 - Discover the repository's working agreements and commands from files such as
   `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `README.md`, package manifests,
-  build files, and CI workflows. Treat the live repository as authoritative.
-- Follow existing code patterns — match style, naming, error handling, and
-  structure of surrounding code.
-- Keep changes minimal and focused on what the spec requires.
+  build files, and CI workflows. They are the standard for the code you write.
+- Judge the surrounding code before following it. Take its naming and layout so
+  the result reads as one codebase. Do not copy a weakness: a swallowed error, a
+  second copy of the same logic, state that two places own, a function with
+  several jobs, a test of internals. Write that part properly, and report where
+  the weakness remains elsewhere.
+- Change what the spec requires, including code that must be restructured for
+  the change to fit well. Leave unrelated problems alone and report them.
 - When changing a generated surface, find and edit its source of truth, then run
   the repository's documented generation command.
 
@@ -213,11 +217,14 @@ Report to the user:
 - **Read before writing** — never modify a file you haven't read in this session.
 - **One logical change per commit** — don't bundle unrelated changes.
 - **No over-engineering** — implement exactly what the spec says. Don't add
-  features, abstractions, or configurability beyond what's specified.
+  features, abstractions, or configurability beyond what's specified. Moving
+  logic into one shared place instead of writing it a second time is not
+  over-engineering.
 - **Ask when ambiguous** — if the spec is unclear or contradicts the codebase,
   ask the user rather than guessing.
-- **Preserve existing patterns** — follow the repository's instruction files
-  and the surrounding code rather than importing conventions from another
-  project.
+- **Existing code is evidence, not the standard** — it shows what is there and
+  how the parts connect. The repository's written rules decide how new code
+  looks; where they are silent, follow the best of the surrounding code, never
+  its weak spots, and do not import conventions from another project.
 - **Follow the repository checklist** — include the tests, docs, and review
   steps required by the project being changed.

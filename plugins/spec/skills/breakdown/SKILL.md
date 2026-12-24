@@ -49,7 +49,8 @@ implementation plan), ask the user which mode to use.
 For each major area the spec touches, explore the codebase to understand:
 
 - What files will be created or modified
-- What existing patterns, types, and interfaces are relevant
+- What existing types, interfaces, and patterns are relevant, and which of the
+  patterns are sound enough to build on
 - What test patterns exist in those packages
 - Whether any items are already partially implemented
 

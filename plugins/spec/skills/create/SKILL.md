@@ -71,11 +71,14 @@ Based on the description, identify which parts of the codebase are relevant:
 2. Use Grep and Glob to find existing code, types, and patterns in those areas.
 3. Launch Agent subagents (Explore type) for up to 3 independent areas in
    parallel if the spec spans multiple subsystems.
-4. Note existing patterns, interfaces, and constraints that the spec must
-   account for.
+4. Note the interfaces and constraints that the spec must account for, and
+   which existing patterns are sound enough to build on. Where the affected code
+   is weak (duplicated logic, unclear ownership, swallowed errors), say so in
+   the spec and design the better structure instead of extending the weak one.
 
-The goal is to ground the spec in reality — reference actual file paths,
-function names, and existing patterns rather than hypothetical code.
+The goal is to ground the spec in reality — reference actual file paths and
+function names rather than hypothetical code. That a pattern exists is not a
+reason to repeat it.
 
 ## Step 3: Identify dependencies
 
@@ -136,8 +139,8 @@ their relationships, and where they live in the codebase. Use a diagram
 
 ### <Component Name>
 
-<What it does, where it lives, key design decisions. Reference existing
-patterns in the codebase where relevant. Include:>
+<What it does, where it lives, key design decisions. Reference the patterns
+in the codebase that it builds on, and name any that it replaces. Include:>
 - File paths (existing files to modify, new files to create)
 - Key types and interfaces
 - Integration points with existing code
@@ -162,8 +165,8 @@ trivial.>
 
 ## Testing Strategy
 
-<What to test and how. Reference existing test patterns in the affected
-packages. Identify:>
+<What to test and how, through the interfaces callers use. Reference the
+affected packages' tests where they do the same. Identify:>
 - Unit tests (per-function, per-method)
 - Integration tests (cross-package, end-to-end)
 - Edge cases and failure scenarios
@@ -175,8 +178,8 @@ packages. Identify:>
   instead of code blocks where possible.
 - Keep sections proportional to complexity — a simple spec doesn't need all
   sections. Delete sections marked "skip if..." when they don't apply.
-- Reference existing patterns with a concrete path from the repository instead
-  of re-explaining the pattern.
+- Reference a pattern the spec builds on with a concrete path from the
+  repository instead of re-explaining it.
 - Be specific about file paths and function names. Vague specs produce vague
   implementations.
 - Size the spec appropriately:
